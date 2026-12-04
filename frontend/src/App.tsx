@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 
 /* ───────────── CONFIG ───────────── */
-const API_URL: string = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/chat";
+const API_URL: string = import.meta.env.VITE_API_URL ?? "https://tadafur-chatbot-production.up.railway.app/";
 const REQUEST_KEY = "question";
 const STORAGE_KEY = "tadafur-chats-v1";
 const LANG_KEY = "tadafur-lang";
