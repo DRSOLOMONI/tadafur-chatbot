@@ -5,7 +5,8 @@ import {
 } from "lucide-react";
 
 /* ───────────── CONFIG ───────────── */
-const API_URL: string = import.meta.env.VITE_API_URL ?? "https://tadafur-chatbot-production.up.railway.app/";
+const API_BASE: string = ((import.meta.env.VITE_API_URL as string | undefined) ?? "https://tadafur-chatbot-production.up.railway.app").replace(/\/+$/, "");
+const API_URL = `${API_BASE}/chat`;
 const REQUEST_KEY = "question";
 const STORAGE_KEY = "tadafur-chats-v1";
 const LANG_KEY = "tadafur-lang";
@@ -26,8 +27,8 @@ const T = {
     heroSub: "Bridging Vision and Execution",
     placeholder: "Ask about Tadafur services, 360Suite, AI, training...",
     disclaimer: "Tadafur AI can make mistakes. Verify important info.",
-    sources: "Sources", down: "Backend not running - start uvicorn on port 8000",
-    serverErr: "The server returned an error. Check your FastAPI logs and try again.",
+    sources: "Sources", down: "Cannot reach the server. Please try again in a moment.",
+    serverErr: "Something went wrong on the server. Please try again.",
     chips: [
       "What services does Tadafur offer?", "What is 360Suite?",
       "Tell me about AI and data solutions", "How does Tadafur support Oman Vision 2040?",
@@ -44,8 +45,8 @@ const T = {
     heroSub: "نربط الرؤية بالتنفيذ",
     placeholder: "اسأل عن خدمات تدافر، 360Suite، الذكاء الاصطناعي، التدريب...",
     disclaimer: "قد يخطئ الذكاء الاصطناعي من تدافر. تحقق من المعلومات المهمة.",
-    sources: "المصادر", down: "الخادم غير مشغّل - شغّل uvicorn على المنفذ 8000",
-    serverErr: "أعاد الخادم خطأً. راجع سجلات FastAPI وحاول مرة أخرى.",
+    sources: "المصادر", down: "تعذر الاتصال بالخادم. حاول مرة أخرى بعد قليل.",
+    serverErr: "حدث خطأ في الخادم. حاول مرة أخرى.",
     chips: [
       "ما الخدمات التي تقدمها تدافر؟", "ما هو 360Suite؟",
       "حدثني عن حلول الذكاء الاصطناعي والبيانات", "كيف تدعم تدافر رؤية عُمان 2040؟",
